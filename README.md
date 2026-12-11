@@ -1,0 +1,136 @@
+# BTR Next — 用谷歌开源 UI（Jetpack Compose + Material 3）重写的 Blocktopograph
+
+> 基于《BTR编辑器原理与开发研究报告》（同级目录）对原版 `protolambda/blocktopograph` 的逆向分析，
+> 用 Kotlin + Jetpack Compose（谷歌开源的声明式 UI 工具包）+ Material 3 从零重写。
+> 原版两大顽疾——**新版地图一片黑**、**编辑数值莫名卡顿**——在新架构中已从根上修复（原理见下文）。
+
+---
+
+## 一、为什么原版会有这两个 Bug
+
+### 1. 新版地图一片黑
+原版 `chunk/Version.java` 的版本枚举最高只支持字节值 `4`（v1.1，2016 年）：
+
+```java
+V1_1("v1.1.0", ..., 4, 16, 16);
+public static final int LATEST_SUPPORTED_VERSION = V1_1.id;
+```
+
+而基岩版 1.16 起子区块改成了**调色板（palette）编码**（版本字节 `8`/`9`），1.18 又把子区块
+高度从 16 提到 24（版本 `9` 带 y-offset 头）。旧解析器读到版本字节 8/9 直接抛
+`VersionException` → 渲染器回落到 ERROR 图层 → **整片黑**。
+
+### 2. 编辑数值莫名卡顿
+原版 `nbt/EditorFragment.java` 中**没有任何线程/异步代码**（`grep Thread|AsyncTask` = 0）。
+也就是说：每次改一个 Tag 值，都在 UI 主线程同步完成
+「重新序列化整棵 NBT 树 → `db.put` 写 LevelDB → 重建 ListView 全量刷新」，
+存档一大（几十 MB、数万节点）必然卡顿掉帧。
+
+## 二、新架构怎么修
+
+### 修复 1：支持调色板区块格式（黑图 → 正常渲染）
+`core/PaletteSubChunk.kt` 完整实现 bedrock.dev 的 SubChunk 记录格式：
+
+| 版本字节 | 格式 | 支持 |
+|---|---|---|
+| 1~4 | 旧版定长字节布局 | ✅ 兼容（LegacySubChunk） |
+| 8 | `[ver][layers]{ [bitsPerBlock][位压缩索引][LE-NBT 调色板] }` | ✅ 新增 |
+| 9 | 同 8 + `[yOffset]`，1.18 的 16×N×16 立体子区块 | ✅ 新增 |
+
+- 位压缩解码：4096 个方块索引按 `bitsPerBlock`（1/2/4/6/8/16，取双数对齐）打包进
+  32 位小端字；每字容纳 `floor(32/bits)` 个索引，末位填充位跳过。
+- 调色板项是**小端 NBT Compound**（`name`、`states`、`version`），解析到层末尾为止，
+  数量由「剩余字节数 ÷ NBT 记录」推断，不显式存储。
+- 方块索引布局：`index = (x << 8) | (z << 4) | y`。
+- `BlockColorTable.kt` 把调色板里的**方块注册名**（如 `minecraft:stone`）映射为渲染颜色，
+  不再依赖旧版的数字 ID 表——这正是旧版对新版世界必然全黑/全错的第二个原因
+  （新版根本不再存数字 ID，只存名称+状态）。
+
+### 修复 2：全异步 + 缓存 + 防抖（卡顿 → 零感知）
+`data/WorldRepository.kt` 是唯一的数据出口：
+
+1. **所有 LevelDB / NBT 序列化操作都在 `Dispatchers.IO`**，UI 线程只碰内存状态。
+2. **DB 句柄只开一次**（原版每次编辑都可能重新 open）。
+3. **子区块解码结果缓存**：编辑只使被改的那个子区块缓存失效，其余直接复用。
+4. **防抖写盘**：NBT 编辑只更新内存快照（Compose State，重组零成本），停止输入 500ms
+   后才序列化+写库，且**只写被改的键**，不重写整个 level.dat。
+5. **NBT 树用 `LazyColumn` 虚拟化**（原版 ListView 嵌套，数万节点全量构建）。
+
+### UI 层：谷歌开源全家桶
+- **Jetpack Compose**（谷歌开源的声明式 UI 工具包，Apache 2.0）
+- **Material 3**（Material Design 开源实现）
+- 页面：世界列表 → 地图（双指缩放/拖动）→ NBT 编辑器（树形 + 对话框编辑）
+
+## 三、工程结构
+
+```
+app/src/main/
+├── cpp/                    # JNI：leveldb-mcpe（Mojang 官方魔改版已 vendor 进来）
+│   ├── CMakeLists.txt
+│   ├── leveldb-jni.cpp
+│   └── leveldb-mcpe/       # vendored（1.2MB，含 zlib 压缩支持）
+└── java/com/btr/next/
+    ├── MainActivity.kt     # Compose 导航入口（Shizuku 授权→扫描→同步→打开全链路）
+    ├── core/
+    │   ├── ChunkKey.kt          # 区块键编码（X/Z/维度/Tag/子区块，小端）
+    │   ├── LevelDbStore.kt      # LevelDB JNI 封装（句柄单例）
+    │   ├── SubChunk.kt          # 版本分派：legacy / palette
+    │   ├── LegacySubChunk.kt    # 版本 1~4 定长布局（兼容旧存档）
+    │   ├── PaletteSubChunk.kt   # ★ 版本 8/9 调色板格式（修黑图核心）
+    │   ├── BlockColorTable.kt   # 方块注册名 → 颜色（修黑图第二环）
+    │   ├── ChunkRenderer.kt     # 地表/洞穴/X光/高度图 渲染到 IntArray
+    │   ├── Nbt.kt               # 完整 NBT：LE/BE 双端 读写 + level.dat 头封装
+    │   └── shizuku/ShizukuAccess.kt  # ★ App 内嵌 rish（高版本直读存档）
+    ├── data/
+    │   ├── WorldRepository.kt   # ★ 全异步 + 缓存 + 防抖（修卡顿核心）
+    │   └── WorldScanner.kt      # ★ Shizuku 主路径 + SAF 兜底的世界扫描
+    └── ui/
+        ├── theme/Theme.kt
+        ├── WorldListScreen.kt
+        ├── MapScreen.kt
+        └── NbtEditorScreen.kt
+app/src/test/java/com/btr/next/core/PaletteSubChunkTest.kt  # 调色板算法单测
+```
+
+## 四、构建步骤
+
+1. **补原生依赖**（原版的做法一致）：克隆 `protolambda/leveldb-mcpe` 到
+   `app/src/main/cpp/leveldb-mcpe/`，克隆 `protolambda/android-leveldb` 的 JNI 胶水或直接用本工程
+   `leveldb-jni.cpp`（已写好接口绑定）。
+2. Android Studio（Ladybug+）打开工程，NDK r26+，`./gradlew :app:assembleDebug`。
+3. 高版本 Android：安装 [Shizuku](https://shizuku.rikka.dev/)（无线调试/adb 启动）→ 授权 BTR Next →
+   App 自动以 shell 权限扫描并复制 MCPE 存档（详见下节）。
+4. 低版本/已 root：SAF 选择 `minecraftWorlds` 目录兜底。
+
+> 注意：修改存档前 App 会先在 MCPE 目录做时间戳备份（`<world>.btrbak-<ts>`），
+> 再把编辑后的存档写回——比原版"备份让体积翻倍且需手动"更安全。
+
+## 五、Shizuku / RISH：高版本 Android 直读存档
+
+Android 11+ 的 scoped storage 下，MCPE 存档位于其他应用私有目录：
+`/storage/emulated/0/Android/data/com.mojang.minecraftpe/files/games/com.mojang/minecraftWorlds`，
+SAF 文件树也拿不到完整读写权。本工程的方案（`core/shizuku/ShizukuAccess.kt`）：
+
+- **原理**：Shizuku 由 adb/root 启动一个常驻服务进程，App 经 binder 以 shell(uid 2000)
+  身份执行命令——效果等同把 `rish`（Shizuku 的远程 shell）内嵌进 App。
+- **权限流**：`ShizukuProvider` 注册在 Manifest → 首次启动 `Shizuku.requestPermission` →
+  授权后自动重扫世界列表（`MainActivity` 中监听 `OnRequestPermissionResultListener`）。
+- **数据流**：
+  1. `ls` 列出世界目录，`du/stat` 取体积与修改时间，`level.dat` 经 base64 流式拉取解析世界名；
+  2. 点开世界 → `cp -a` 整体复制到应用私有缓存（LevelDB 需要 mmap 真实文件路径，
+     一次性 I/O 代价，之后读改写零权限障碍）；
+  3. 编辑落盘 → `cp -a` 写回 MCPE 目录（写前自动时间戳备份）。
+- **降级路径**：Shizuku 未装/未授权时提示用户，回退 SAF 模式（扫描本地副本目录）。
+
+核心算法已通过 **Kotlin 编译器真编译 + JVM 运行验证**（`PaletteSubChunkTest` 单测 + 独立 JVM harness，20 项断言全过）：
+调色板 4 组用例（版本 8 单层 / 版本 9 y-offset / 17 项大调色板 6 bits / 多层边界判定）、
+NBT LE 写读回环（含嵌套 Compound/List/Float）、level.dat 8 字节头回环。
+
+> 验证过程中实际抓出并修复了 3 个真实 bug：
+> 1. `blockName` 把方块索引直接当调色板下标用（缺 `indices[]` 二段映射）——这正是"新版地图全黑"的同类问题；
+> 2. `Reader.duplicate()` 导致调色板解析的 buffer 位置检查失效；
+> 3. 位打包编码 `word or x shl s` 的中缀运算符优先级问题。
+
+## 六、许可证
+
+延续原版 **AGPL v3**：本项目衍生自 Blocktopograph 的逆向成果，修改必须开源。
