@@ -3,3 +3,6 @@
 build/
 local.properties
 .idea
+*.apk
+screenshot-*.png
+emulator-ui-dump.xml
