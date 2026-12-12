@@ -74,7 +74,7 @@ class WorldScanner(private val cacheRoot: File) {
             ?.trim()?.let { runCatching { java.util.Base64.getDecoder().decode(it) }.getOrNull() }
             ?: return null
         val key = "LevelName".toByteArray(Charsets.UTF_8)
-        var i = bytes.indexOf(key)
+        var i = indexOfBytes(bytes, key)
         while (i >= 0) {
             val strLenPos = i + key.size + 1 // 1 字节标签(8) + 名称(9)后跟长度
             if (strLenPos + 2 <= bytes.size) {
@@ -84,12 +84,24 @@ class WorldScanner(private val cacheRoot: File) {
                     if (name.isNotBlank() && name.none { it.code < 32 }) return name
                 }
             }
-            i = bytes.indexOf(key, i + 1)
+            i = indexOfBytes(bytes, key, i + 1)
         }
         return null
     }
 
     companion object {
         const val SHIZUKU_DIR = ShizukuAccess.MCPE_WORLDS_DIR
+
+        /** 字节数组模式搜索（Kotlin 标准库只有单字节 indexOf） */
+        fun indexOfBytes(data: ByteArray, pattern: ByteArray, from: Int = 0): Int {
+            if (pattern.isEmpty() || data.size < pattern.size) return -1
+            outer@ for (i in from..data.size - pattern.size) {
+                for (j in pattern.indices) {
+                    if (data[i + j] != pattern[j]) continue@outer
+                }
+                return i
+            }
+            return -1
+        }
     }
 }

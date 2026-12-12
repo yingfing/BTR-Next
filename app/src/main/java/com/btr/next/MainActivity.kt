@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         // Shizuku 授权结果监听：授权后自动重新扫描
-        val permListener = ShizukuAccess.addListener { _, _, grantResult ->
+        val permListener = ShizukuAccess.addListener { _, grantResult ->
             _shizukuGranted = grantResult == android.content.pm.PackageManager.PERMISSION_GRANTED
         }
         _shizukuGranted = ShizukuAccess.isGranted()

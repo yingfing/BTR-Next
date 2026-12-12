@@ -4,6 +4,7 @@ import com.btr.next.core.ChunkKey
 import com.btr.next.core.ChunkTag
 import com.btr.next.core.ChunkSnapshot
 import com.btr.next.core.LevelDbStore
+import com.btr.next.core.Nbt
 import com.btr.next.core.SubChunk
 import com.btr.next.core.SubChunkFactory
 import kotlinx.coroutines.CoroutineScope
@@ -37,8 +38,8 @@ class WorldRepository(
     private var subChunkHeight = 16
     private var maxSubChunks = 16
 
-    // ---------- 子区块缓存（只增不减，编辑时定向失效） ----------
-    private val subChunkCache = HashMap<Long, SubChunk>()
+    // ---------- 子区块缓存（只增不减，编辑时定向失效；空值表示"库中无此区块"） ----------
+    private val subChunkCache = HashMap<Long, SubChunk?>()
 
     private val _tiles = MutableStateFlow<Map<Long, IntArray>>(emptyMap())
     val tiles: StateFlow<Map<Long, IntArray>> = _tiles
@@ -73,25 +74,23 @@ class WorldRepository(
     private suspend fun renderTile(
         dimension: Int, cx: Int, cz: Int,
         mode: com.btr.next.core.ChunkRenderer.Mode,
-    ): IntArray {
+    ): IntArray = withContext(Dispatchers.IO) {
         mutex.withLock {
-            val snapshot = ChunkSnapshot { sc ->
-                getSubChunk(dimension, cx, cz, sc)
-            }
-            return com.btr.next.core.ChunkRenderer.render(snapshot, mode, maxSubChunks - 1)
+            // 渲染全程在 IO 线程，loader 直接同步解码（含缓存）
+            val snapshot = ChunkSnapshot { sc -> decodeSubChunk(dimension, cx, cz, sc) }
+            com.btr.next.core.ChunkRenderer.render(snapshot, mode, maxSubChunks - 1)
         }
     }
 
-    private suspend fun getSubChunk(dimension: Int, cx: Int, cz: Int, sc: Int): SubChunk? {
+    /** 阻塞式解码（必须在 IO 线程调用）；带缓存，空结果也缓存避免重复读库 */
+    private fun decodeSubChunk(dimension: Int, cx: Int, cz: Int, sc: Int): SubChunk? {
         val key = scKey(dimension, cx, cz, sc)
         subChunkCache[key]?.let { return it }
-        return withContext(Dispatchers.IO) {
-            val raw = db.get(ChunkKey.build(cx, cz, ChunkTag.TERRAIN, dimension, sc))
-                ?: return@withContext null.also { subChunkCache[key] = null }
-            runCatching {
-                SubChunkFactory.create(raw[0].toInt() and 0xFF, raw, sc)
-            }.onFailure { _error.value = it.message }.getOrNull()?.also { subChunkCache[key] = it }
-        }
+        val raw = db.get(ChunkKey.build(cx, cz, ChunkTag.TERRAIN, dimension, sc))
+            ?: return null.also { subChunkCache[key] = null }
+        return runCatching {
+            SubChunkFactory.create(raw[0].toInt() and 0xFF, raw, sc)
+        }.onFailure { _error.value = it.message }.getOrNull()?.also { subChunkCache[key] = it }
     }
 
     // ---------- NBT / 数值编辑（防抖 + 定向失效） ----------
@@ -112,7 +111,7 @@ class WorldRepository(
         writeJob?.cancel()
         writeJob = scope.launch(Dispatchers.IO) {
             delay(500) // 防抖：连续拖动滑块只落盘最后一次
-            val sub = subChunkCache[key] ?: getSubChunk(dimension, cx, cz, sc) ?: return@launch
+            val sub = subChunkCache[key] ?: decodeSubChunk(dimension, cx, cz, sc) ?: return@launch
             val bytes = encode(sub)
             mutex.withLock { db.put(ChunkKey.build(cx, cz, ChunkTag.TERRAIN, dimension, sc), bytes) }
         }
@@ -165,7 +164,8 @@ class WorldRepository(
         }
     }
 
-    override fun finalize() { runCatching { db.close() } }
+    /** 释放原生资源（Activity onDestroy 调用） */
+    fun shutdown() { runCatching { db.close() } }
 
     private fun scKey(dimension: Int, cx: Int, cz: Int, sc: Int): Long =
         (dimension.toLong() and 0xFF) shl 56 or

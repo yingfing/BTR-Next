@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.btr.next.ui
 
 import android.graphics.Bitmap
@@ -13,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
@@ -64,11 +67,12 @@ fun MapScreen(
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             LazyRow(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(ChunkRenderer.Mode.entries) { m ->
+                val modes = ChunkRenderer.Mode.entries.toList()
+                items(modes) { m ->
                     FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(m.name) })
                 }
             }
-            error?.let { Text(it, color = MaterialTheme.colorScheme.error, Modifier.padding(8.dp)) }
+            error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(8.dp)) }
 
             Canvas(
                 Modifier

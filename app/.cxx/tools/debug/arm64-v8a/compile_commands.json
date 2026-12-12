@@ -1,0 +1,227 @@
+[
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-jni.cpp.o -c /workspace/btr-next/app/src/main/cpp/leveldb-jni.cpp",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-jni.cpp"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/builder.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/builder.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/builder.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/db_impl.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/db_impl.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/db_impl.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/db_iter.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/db_iter.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/db_iter.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/dbformat.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/dbformat.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/dbformat.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/filename.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/filename.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/filename.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/leveldb_main.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/leveldb_main.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/leveldb_main.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/log_reader.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/log_reader.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/log_reader.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/log_writer.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/log_writer.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/log_writer.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/memtable.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/memtable.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/memtable.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/repair.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/repair.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/repair.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/snappy_compressor.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/snappy_compressor.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/snappy_compressor.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/table_cache.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/table_cache.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/table_cache.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/version_edit.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/version_edit.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/version_edit.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/version_set.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/version_set.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/version_set.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/write_batch.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/write_batch.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/write_batch.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/db/zlib_compressor.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/zlib_compressor.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/db/zlib_compressor.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/helpers/memenv/memenv.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/helpers/memenv/memenv.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/helpers/memenv/memenv.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/port/port_posix.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/port/port_posix.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/port/port_posix.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/block.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/block.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/block.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/block_builder.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/block_builder.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/block_builder.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/filter_block.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/filter_block.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/filter_block.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/format.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/format.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/format.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/iterator.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/iterator.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/iterator.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/merger.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/merger.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/merger.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/table.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/table.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/table.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/table_builder.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/table_builder.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/table_builder.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/table/two_level_iterator.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/two_level_iterator.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/table/two_level_iterator.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/arena.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/arena.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/arena.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/bloom.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/bloom.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/bloom.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/cache.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/cache.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/cache.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/coding.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/coding.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/coding.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/comparator.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/comparator.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/comparator.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/crc32c.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/crc32c.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/crc32c.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/env.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/env.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/env.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/env_posix.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/env_posix.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/env_posix.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/filter_policy.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/filter_policy.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/filter_policy.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/hash.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/hash.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/hash.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/histogram.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/histogram.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/histogram.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/logging.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/logging.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/logging.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/options.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/options.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/options.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/status.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/status.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/status.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/testharness.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/testharness.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/testharness.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/testutil.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/testutil.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/testutil.cc"
+},
+{
+  "directory": "/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a",
+  "command": "/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android26 --sysroot=/opt/android-sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DDLLX=\"\" -DLEVELDB_PLATFORM_POSIX=1 -DOS_ANDROID=1 -Dbtrleveldb_EXPORTS -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/include -I/workspace/btr-next/app/src/main/cpp/leveldb-mcpe -I/workspace/btr-next/app/.cxx/Debug/a714q5d5/arm64-v8a/zlib-include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wno-error -w -o CMakeFiles/btrleveldb.dir/leveldb-mcpe/util/win_logger.cc.o -c /workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/win_logger.cc",
+  "file": "/workspace/btr-next/app/src/main/cpp/leveldb-mcpe/util/win_logger.cc"
+}
+]

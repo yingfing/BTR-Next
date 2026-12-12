@@ -1,0 +1,3 @@
+/workspace/btr-next/app/.cxx/Debug/a714q5d5/x86_64/CMakeFiles/btrleveldb.dir
+/workspace/btr-next/app/.cxx/Debug/a714q5d5/x86_64/CMakeFiles/edit_cache.dir
+/workspace/btr-next/app/.cxx/Debug/a714q5d5/x86_64/CMakeFiles/rebuild_cache.dir

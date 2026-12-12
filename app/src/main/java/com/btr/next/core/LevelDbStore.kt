@@ -13,7 +13,7 @@ interface LevelDbStore : AutoCloseable {
     fun put(key: ByteArray, value: ByteArray)
     fun delete(key: ByteArray)
     fun keysWithPrefix(prefix: ByteArray): List<ByteArray>
-    fun close()
+    override fun close()
 }
 
 /** Native 实现，由 leveldb-mcpe（Mojang 魔改版）提供，经 JNI 绑定。 */
@@ -33,5 +33,4 @@ class NativeLevelDb : LevelDbStore {
     override fun put(key: ByteArray, value: ByteArray) = nativePut(key, value)
     override fun delete(key: ByteArray) = nativeDelete(key)
     override fun keysWithPrefix(prefix: ByteArray) = nativeKeysWithPrefix(prefix).toList()
-    override fun close() = nativeClose()
-}
+    override fun close() = nativeClose()}

@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.btr.next.ui
 
 import androidx.compose.foundation.layout.*
@@ -37,7 +39,7 @@ fun WorldListScreen(
                 CircularProgressIndicator()
             }
             errorMsg != null -> Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(errorMsg, fontSize = 14.sp, Modifier.padding(24.dp))
+                Text(errorMsg, fontSize = 14.sp, modifier = Modifier.padding(24.dp))
             }
             worlds.isEmpty() -> Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("未找到存档\n请先在 MCPE 中至少游玩并保存一个世界", fontSize = 16.sp)
