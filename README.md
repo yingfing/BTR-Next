@@ -1,8 +1,14 @@
 # BTR Next — 用谷歌开源 UI（Jetpack Compose + Material 3）重写的 Blocktopograph
 
+> [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
+> [![Min API](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-green.svg)](https://developer.android.com)
+> [![Build](https://img.shields.io/badge/%E7%8A%B6%E6%80%81-%E5%B7%B2%E9%AA%8C%E8%AF%81%E7%BC%96%E8%AF%91%E2%9C%85-brightgreen.svg)](#四构建步骤已在沙箱环境完整验证-)
+>
 > 基于《BTR编辑器原理与开发研究报告》（同级目录）对原版 `protolambda/blocktopograph` 的逆向分析，
 > 用 Kotlin + Jetpack Compose（谷歌开源的声明式 UI 工具包）+ Material 3 从零重写。
 > 原版两大顽疾——**新版地图一片黑**、**编辑数值莫名卡顿**——在新架构中已从根上修复（原理见下文）。
+>
+> 开源合规：AGPL v3（继承自原版），署名义务见 [NOTICE.md](./NOTICE.md)，贡献指南见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ---
 
