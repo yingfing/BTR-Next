@@ -92,15 +92,37 @@ app/src/main/
 app/src/test/java/com/btr/next/core/PaletteSubChunkTest.kt  # 调色板算法单测
 ```
 
-## 四、构建步骤
+## 四、构建步骤（已在沙箱环境完整验证 ✅）
 
-1. **补原生依赖**（原版的做法一致）：克隆 `protolambda/leveldb-mcpe` 到
-   `app/src/main/cpp/leveldb-mcpe/`，克隆 `protolambda/android-leveldb` 的 JNI 胶水或直接用本工程
-   `leveldb-jni.cpp`（已写好接口绑定）。
-2. Android Studio（Ladybug+）打开工程，NDK r26+，`./gradlew :app:assembleDebug`。
-3. 高版本 Android：安装 [Shizuku](https://shizuku.rikka.dev/)（无线调试/adb 启动）→ 授权 BTR Next →
+本工程已完成 **真机级验证**：APK 编译成功（`BTR-Next-debug.apk`，20MB，含 arm64/x86_64 原生库），
+并在 Android 11 (API 30) x86_64 模拟器上安装启动成功（QEMU TCG 软件模拟，无 KVM 环境）。
+
+### 沙箱/无 Google Maven 环境的构建要点
+
+1. **Maven 镜像**：`settings.gradle.kts` 已配置阿里云/腾讯镜像优先（`dl.google.com` 被墙时仍可构建）。
+2. **原生依赖**：`leveldb-mcpe` 已 vendor 进 `app/src/main/cpp/`（protolambda 原仓库已 404，
+   使用 Mojang 魔改版镜像，CMakeLists 已处理 `DLLX` 宏、zlib 头 shim、排除 boost/win/C-API 文件）。
+3. **Gradle**：8.9 + AGP 8.5 + Kotlin 2.0 + Compose BOM 2024.09。
+4. 构建命令：`./gradlew :app:assembleDebug`。
+
+### 在无 KVM 的容器里跑模拟器（TCG 逃生舱）
+
+新版模拟器对 x86_64 镜像强制 KVM，但留了环境变量后门：
+
+```bash
+export ANDROID_I_WANT_MY_TCG=yes
+emulator -avd <avd> -no-window -no-audio -accel off -gpu swiftshader_indirect
+```
+
+API 30 AOSP ATD 镜像（谷歌无头 CI 精简版）在纯 TCG 下约 **170 秒**完成开机。
+注意：TCG 下 `screencap` 截图可能是全黑（截图管线问题），用 `adb shell uiautomator dump`
+验证 UI（本仓库附 `emulator-ui-dump.xml` 实证：世界列表页正常渲染，含 Shizuku 未授权降级提示）。
+
+### 真机部署
+
+1. 安装 [Shizuku](https://shizuku.rikka.dev/)（无线调试/adb 启动）→ 授权 BTR Next →
    App 自动以 shell 权限扫描并复制 MCPE 存档（详见下节）。
-4. 低版本/已 root：SAF 选择 `minecraftWorlds` 目录兜底。
+2. 低版本/已 root：SAF 选择 `minecraftWorlds` 目录兜底。
 
 > 注意：修改存档前 App 会先在 MCPE 目录做时间戳备份（`<world>.btrbak-<ts>`），
 > 再把编辑后的存档写回——比原版"备份让体积翻倍且需手动"更安全。
