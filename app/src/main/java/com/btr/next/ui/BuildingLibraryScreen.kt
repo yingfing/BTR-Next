@@ -95,6 +95,37 @@ fun BuildingLibraryScreen(
                     val s = bp.subRegions[subIdx]
                     bp.crop(s.x, s.y, s.z, s.x + s.sizeX - 1, s.y + s.sizeY - 1, s.z + s.sizeZ - 1, s.name)
                 } else bp
+
+                // 未知方块裁决：导入时自动应用玩家上次的决定；没裁决过的弹手动处理
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                val unknown = bp.palette.filter { it != "minecraft:air" && !com.btr.next.core.BedrockBlocks.isKnown(it) }
+                if (unknown.isNotEmpty()) {
+                    var showResolve by remember(bp) { mutableStateOf(false) }
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                        Text(
+                            "⚠ 检测到 ${unknown.size} 个未识别方块（安装后可能变成 update!）",
+                            fontSize = 13.sp, color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Button(onClick = { showResolve = true }) { Text("手动处理") }
+                    }
+                    if (showResolve) {
+                        ResolveUnknownBlocksDialog(
+                            bp = bp,
+                            unknown = unknown,
+                            onDismiss = { showResolve = false },
+                            onApply = { mapping ->
+                                val merged = BlueprintStore.loadNameMap(ctx).toMutableMap().apply { putAll(mapping) }
+                                BlueprintStore.saveNameMap(ctx, merged)
+                                val remapped = bp.remapPalette(mapping)
+                                selected = remapped
+                                onRefresh()
+                                showResolve = false
+                            },
+                        )
+                    }
+                }
+
                 BlueprintDetail(
                     effective, bp.subRegions.map { it.name },
                     subIdx, { subIdx = it },
@@ -195,6 +226,76 @@ private fun BlueprintDetail(
     }
 }
 
+/**
+ * 未知方块裁决对话框 —— 玩家决定每个陌生方块「到底对应什么」。
+ *
+ * 每行：原方块名（含出现次数）→ 输入框（预填模糊建议）+ 快捷按钮
+ *   [保留原名] [设为空气]
+ * 应用后：映射持久化到 blockmap.json，下次导入同名方块自动应用。
+ */
+@Composable
+private fun ResolveUnknownBlocksDialog(
+    bp: Blueprint,
+    unknown: List<String>,
+    onDismiss: () -> Unit,
+    onApply: (Map<String, String>) -> Unit,
+) {
+    val edits = remember { mutableStateMapOf<String, String>().apply { unknown.forEach { put(it, "") } } }
+    val suggestions = remember(unknown) {
+        unknown.associateWith { com.btr.next.core.BedrockBlocks.suggest(it) }
+    }
+    fun countOf(name: String) = bp.blocks.count { bp.palette.getOrNull(it) == name }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("未识别方块处理") },
+        text = {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.height(320.dp)) {
+                item {
+                    Text(
+                        "以下方块不在已知的基岩方块表里。填入你认为对应的方块名，或直接丢成空气；不填保留原名。",
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                items(unknown) { name ->
+                    Column {
+                        Text(
+                            "$name · ${countOf(name)} 处",
+                            fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                        OutlinedTextField(
+                            value = edits[name] ?: "",
+                            onValueChange = { edits[name] = it },
+                            placeholder = { Text(suggestions[name]?.firstOrNull() ?: "保留原名", fontSize = 12.sp) },
+                            modifier = Modifier.fillMaxWidth().height(56.dp),
+                            textStyle = androidx.compose.ui.text.TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
+                            singleLine = true,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            suggestions[name]?.take(2)?.forEach { s ->
+                                SuggestionChip(
+                                    onClick = { edits[name] = s },
+                                    label = { Text(s.substringAfterLast(':'), fontSize = 11.sp) },
+                                )
+                            }
+                            TextButton(onClick = { edits[name] = name }) { Text("保留原名", fontSize = 11.sp) }
+                            TextButton(onClick = { edits[name] = "minecraft:air" }) { Text("设为空气", fontSize = 11.sp) }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = {
+                // 只提交实际填写了的行
+                onApply(edits.filterValues { it.isNotBlank() })
+            }) { Text("应用") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+    )
+}
+
 // ---------- 等距 3D 预览（纯 Canvas，无第三方依赖） ----------
 
 @Composable
@@ -280,17 +381,41 @@ object BlueprintStore {
     fun dir(context: android.content.Context): java.io.File =
         java.io.File(context.filesDir, "buildings").apply { mkdirs() }
 
-    /** 读目录下全部蓝图（损坏文件跳过并返回名字列表里的占位错误） */
-    fun loadAll(context: android.content.Context): List<Blueprint> =
-        dir(context).listFiles()
-            ?.filter { it.isFile && it.extension.lowercase() in setOf("bpb", "mcstructure", "schem", "schematic") }
+    // ---- 玩家裁决过的未知方块映射（跨导入记忆）----
+    private fun mapFile(context: android.content.Context) =
+        java.io.File(context.filesDir, "blockmap.json")
+
+    fun loadNameMap(context: android.content.Context): MutableMap<String, String> {
+        val f = mapFile(context)
+        if (!f.exists()) return mutableMapOf()
+        return runCatching {
+            val org = org.json.JSONObject(f.readText())
+            val out = mutableMapOf<String, String>()
+            org.keys().forEach { out[it] = org.getString(it) }
+            out
+        }.getOrDefault(mutableMapOf())
+    }
+
+    fun saveNameMap(context: android.content.Context, map: Map<String, String>) {
+        runCatching { mapFile(context).writeText(org.json.JSONObject(map as Map<*, *>).toString()) }
+    }
+
+    /** 读目录下全部蓝图（损坏文件跳过；自动应用玩家裁决过的方块映射） */
+    fun loadAll(context: android.content.Context): List<Blueprint> {
+        val saved = loadNameMap(context)
+        return dir(context).listFiles()
+            ?.filter { it.isFile && it.extension.lowercase() in
+                    setOf("bpb", "mcstructure", "schem", "schematic", "litematic", "nbt") }
             ?.mapNotNull { f ->
                 runCatching {
-                    com.btr.next.core.blueprint.BlueprintImport.fromFile(f.name, f.readBytes())
+                    val bp = com.btr.next.core.blueprint.BlueprintImport.fromFile(f.name, f.readBytes())
+                    // 玩家在裁决对话框里给过的映射直接生效，不再重复打扰
+                    bp.remapPalette(saved.filterKeys { it in bp.palette })
                 }.onFailure { it.printStackTrace() }.getOrNull()
             }
             .orEmpty()
             .sortedByDescending { it.solidCount }
+    }
 
     fun save(context: android.content.Context, name: String, bytes: ByteArray): Boolean = runCatching {
         val safe = name.replace(Regex("[^A-Za-z0-9_\\-.\\u4e00-\\u9fa5]"), "_")

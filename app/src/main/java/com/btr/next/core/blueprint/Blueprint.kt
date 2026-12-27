@@ -48,6 +48,32 @@ data class Blueprint(
         return Blueprint(name, w, h, l, palette, out)
     }
 
+    /**
+     * 玩家裁决后的调色板重映射。
+     * @param mapping 旧名 → 新名；"minecraft:air" 表示丢弃为空气（块删除 + 调色板项剔除）
+     */
+    fun remapPalette(mapping: Map<String, String>): Blueprint {
+        if (mapping.isEmpty()) return this
+        // 重建调色板：每个旧项 → 新名；丢弃项的下标整体归 0（air）
+        val newPalette = ArrayList<String>()
+        val idxMap = IntArray(palette.size) { -1 }
+        // air 固定占 0
+        newPalette.add("minecraft:air")
+        palette.forEachIndexed { i, old ->
+            val target = mapping[old] ?: old
+            if (target == "minecraft:air") {
+                idxMap[i] = 0
+            } else {
+                val existing = newPalette.indexOf(target)
+                if (existing >= 0) idxMap[i] = existing
+                else { newPalette.add(target); idxMap[i] = newPalette.size - 1 }
+            }
+        }
+        val out = IntArray(blocks.size)
+        for (j in blocks.indices) out[j] = idxMap.getOrElse(blocks[j]) { 0 }
+        return Blueprint(name, sizeX, sizeY, sizeZ, newPalette, out, subRegions)
+    }
+
     override fun equals(other: Any?) = this === other
     override fun hashCode() = System.identityHashCode(this)
 }
