@@ -77,7 +77,18 @@ object BlueprintImport {
         // Sponge 调色板：注册名 → 下标。反排得到 下标 → 注册名
         val maxIdx = paletteMap.values.filterIsInstance<Int>().maxOrNull() ?: 0
         val names = arrayOfNulls<String>(maxIdx + 1)
-        paletteMap.forEach { (k, v) -> if (v is Int) names[v] = k as String }
+        paletteMap.forEach { (k, v) ->
+            if (v is Int) {
+                // Sponge 调色板键可能带内联状态：minecraft:wool[color=red] —— 拆出属性做颜色映射
+                val raw = k as String
+                val namePart = raw.substringBefore('[')
+                val props = raw.substringAfter('[', "").removeSuffix("]")
+                    .split(',').filter { '=' in it }
+                    .associate { it.substringBefore('=') to it.substringAfter('=') }
+                    .takeIf { it.isNotEmpty() }
+                names[v] = BlockNameMap.canonical(namePart, props)
+            }
+        }
 
         // BlockData：varint（7bit/字节，LSB 优先），与我们的 .bpb varint 同规则
         val data = s["BlockData"] as? ByteArray ?: throw IllegalArgumentException("缺少 BlockData")
@@ -140,7 +151,10 @@ object BlueprintImport {
             val bz = if (l < 0) pz + l + 1 else pz
 
             val pal = reg["BlockStatePalette"] as? List<*> ?: throw IllegalArgumentException("区域缺少 BlockStatePalette")
-            val names = pal.map { ((it as Map<*, *>)["Name"] as? String) ?: "minecraft:air" }
+            val names = pal.map { entry ->
+                val e = entry as Map<*, *>
+                BlockNameMap.canonical((e["Name"] as? String) ?: "minecraft:air", e["Properties"] as? Map<*, *>)
+            }
             val longs = reg["BlockStates"] as? LongArray ?: throw IllegalArgumentException("区域缺少 BlockStates")
             val nbits = maxOf(32 - Integer.numberOfLeadingZeros((names.size - 1).coerceAtLeast(1)), 2)
 
@@ -217,7 +231,7 @@ object BlueprintImport {
         val names = ArrayList<String>(blockPalette.size + 1).apply { add("minecraft:air") }
         blockPalette.forEach { entry ->
             val e = entry as Map<*, *>
-            names.add((e["Name"] as? String) ?: "minecraft:air")
+            names.add(BlockNameMap.canonical((e["Name"] as? String) ?: "minecraft:air", e["Properties"] as? Map<*, *>))
         }
 
         // Java 结构模板索引顺序：y 外层 → z → x 最内（与基岩的 X-Y-Z 不同！）

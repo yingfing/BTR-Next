@@ -156,7 +156,14 @@ class WorldRepository(
                 undo.size
             }
             result
-                .onSuccess { _buildMessage.value = "安装完成：${bp.solidCount} 方块 / $it 个子区块" }
+                .onSuccess {
+                    // 跨版本风险提示（箱子内容不搬运、门床缺半、legacy 块变 update! 等）
+                    val risky = com.btr.next.core.blueprint.BlockNameMap.riskyBlocks(bp.palette)
+                    val warn = if (risky.isEmpty()) "" else
+                        "\n⚠ " + risky.entries.take(3).joinToString("；") { "${it.key.substringAfterLast(':')}：${it.value}" } +
+                            if (risky.size > 3) " 等 ${risky.size} 种" else ""
+                    _buildMessage.value = "安装完成：${bp.solidCount} 方块 / $it 个子区块$warn"
+                }
                 .onFailure { _buildMessage.value = "安装失败: ${it.message}" }
             onDone(result.map { bp.solidCount to it })
         }
