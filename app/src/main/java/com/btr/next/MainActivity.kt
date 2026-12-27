@@ -3,11 +3,14 @@ package com.btr.next
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.btr.next.core.NativeLevelDb
+import com.btr.next.core.blueprint.Blueprint
 import com.btr.next.core.shizuku.ShizukuAccess
 import com.btr.next.data.WorldRepository
 import com.btr.next.data.WorldScanner
@@ -84,7 +87,46 @@ class MainActivity : ComponentActivity() {
                         MapScreen(
                             repo = repo,
                             onEditNbt = { nav.navigate("nbt") },
+                            onOpenBuildings = { nav.navigate("buildings") },
                             onSaveAndExit = { scope.launch { scanner.writeBack(currentWorldName ?: "") } },
+                        )
+                    }
+                    composable("buildings") {
+                        var blueprints by remember { mutableStateOf<List<Blueprint>>(emptyList()) }
+                        var importing by remember { mutableStateOf(false) }
+                        val buildMsg by repo.buildMessage.collectAsState()
+
+                        // SAF 导入：mcstructure / schem / bpb
+                        val importLauncher = rememberLauncherForActivityResult(
+                            ActivityResultContracts.OpenDocument()
+                        ) { uri ->
+                            if (uri == null) return@rememberLauncherForActivityResult
+                            importing = true
+                            scope.launch {
+                                val ok = runCatching {
+                                    val bytes = contentResolver.openInputStream(uri)!!.readBytes()
+                                    val name = uri.lastPathSegment ?: "imported.bpb"
+                                    BlueprintStore.save(this@MainActivity, name, bytes)
+                                }.getOrDefault(false)
+                                if (ok) blueprints = BlueprintStore.loadAll(this@MainActivity)
+                                importing = false
+                            }
+                        }
+
+                        LaunchedEffect(Unit) {
+                            blueprints = BlueprintStore.loadAll(this@MainActivity)
+                        }
+
+                        BuildingLibraryScreen(
+                            repo = repo,
+                            blueprints = blueprints,
+                            importing = importing,
+                            message = buildMsg,
+                            onImportClick = {
+                                importLauncher.launch(arrayOf("*/*"))
+                            },
+                            onRefresh = { blueprints = BlueprintStore.loadAll(this@MainActivity) },
+                            dimension = 0,
                         )
                     }
                     composable("nbt") {

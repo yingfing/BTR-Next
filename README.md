@@ -86,7 +86,11 @@ app/src/main/
     │   ├── BlockColorTable.kt   # 方块注册名 → 颜色（修黑图第二环）
     │   ├── ChunkRenderer.kt     # 地表/洞穴/X光/高度图 渲染到 IntArray
     │   ├── Nbt.kt               # 完整 NBT：LE/BE 双端 读写 + level.dat 头封装
-    │   └── shizuku/ShizukuAccess.kt  # ★ App 内嵌 rish（高版本直读存档）
+    │   ├── shizuku/ShizukuAccess.kt  # ★ App 内嵌 rish（高版本直读存档）
+    │   └── blueprint/           # ★ 建筑放置系统（对标 Buildings for Minecraft）
+    │       ├── Blueprint.kt         # 蓝图模型 + .bpb 二进制格式（调色板 + RLE）
+    │       ├── BlueprintImport.kt   # .mcstructure / .schem(Sponge v2/v3) 导入器
+    │       └── StructureWriter.kt   # 存档写入器：调色板编码/安装/撤销/长方体/区块重生
     ├── data/
     │   ├── WorldRepository.kt   # ★ 全异步 + 缓存 + 防抖（修卡顿核心）
     │   └── WorldScanner.kt      # ★ Shizuku 主路径 + SAF 兜底的世界扫描
@@ -94,9 +98,26 @@ app/src/main/
         ├── theme/Theme.kt
         ├── WorldListScreen.kt
         ├── MapScreen.kt
+        ├── BuildingLibraryScreen.kt  # ★ 建筑库：导入/等距3D预览/定位安装/撤销
         └── NbtEditorScreen.kt
 app/src/test/java/com/btr/next/core/PaletteSubChunkTest.kt  # 调色板算法单测
 ```
+
+## 三点五、建筑放置系统（对标 Buildings for Minecraft）
+
+竞品验证了「存档直改」的百万级用户可行性，BTR Next 以**开放格式**路线实现同一功能集：
+
+| 能力 | 实现 |
+|------|------|
+| 蓝图格式 | 自研 `.bpb`（magic + 调色板 + RLE，百万方块秒开）；同时吃下两大生态存量：`.mcstructure`（基岩版结构方块，含水体双层合并）与 `.schem`（Sponge v2/v3，WorldEdit/FAWE 全系） |
+| 一键安装 | 蓝图按 (cx,cz,子区块Y) 聚合 → 解码旧子区块 → 调色板复用/追加 → 覆盖索引 → 重编码写回；删除 DATA_2D 让游戏重算高度图 |
+| 可撤销 | 安装前对每个受影响子区块做**字节级快照**，一键整体还原；快照另持久化到 DB（`btrundo_` 前缀），进程被杀备份不丢 |
+| 3D 预览 | 纯 Compose Canvas 等距投影（顶/左/右三面光照着色），超 32³ 自动抽稀 |
+| 世界编辑 | 单方块设置、闭区间长方体填充、区块删除重生（游戏进入时自动再生成） |
+| 安全设计 | 事务语义（全部算好再落盘，失败不留半成品）；旧版区块格式（版本 1~4）明确报错提示先升级存档；Y 越界拒绝 |
+
+验证：27 项 JVM 断言全过（蓝图回环 / 编码解码回环 / 安装读回撤销 / 两种导入格式 / 长方体与区块重生），
+期间抓出 4 个真实 bug：编码器漏写层 bitsPerBlock 头、两处 ByteBuffer 大小端不对称、fillCuboid 闭区间端点。
 
 ## 四、构建步骤（已在沙箱环境完整验证 ✅）
 

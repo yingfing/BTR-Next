@@ -63,6 +63,10 @@ object BlockColorTable {
     )
 
     fun colorOf(name: String): Int = colors[name.substringBefore('[')] ?: argb(0x000000)
+
+    /** 带兜底色版本（建筑 3D 预览里未知方块显示中灰而不是黑） */
+    fun colorOf(name: String, default: Int): Int =
+        colors[name.substringBefore('[')] ?: default
     fun legacyName(id: Int): String? = legacyNames[id]
 
     /** 已知可识别（非未知黑）的方块数 */

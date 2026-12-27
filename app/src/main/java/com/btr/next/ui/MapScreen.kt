@@ -33,6 +33,7 @@ import com.btr.next.data.WorldRepository
 fun MapScreen(
     repo: WorldRepository,
     onEditNbt: () -> Unit,
+    onOpenBuildings: () -> Unit = {},
     onSaveAndExit: () -> Unit = {},
 ) {
     val tiles by repo.tiles.collectAsState()
@@ -60,6 +61,7 @@ fun MapScreen(
                 title = { Text("地图") },
                 actions = {
                     TextButton(onClick = onSaveAndExit) { Text("写回存档") }
+                    TextButton(onClick = onOpenBuildings) { Text("建筑库") }
                     TextButton(onClick = onEditNbt) { Text("NBT 编辑") }
                 },
             )

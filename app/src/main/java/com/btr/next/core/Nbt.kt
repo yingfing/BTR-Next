@@ -208,4 +208,10 @@ object Nbt {
 
     fun writeCompoundLe(root: Map<String, Any>): ByteArray =
         Writer(littleEndian = true).also { it.writeRootCompound("", root) }.toByteArray()
+
+    /** 从字节流读大端 NBT 根 Compound（Java 版 schematic / litematic 用） */
+    fun readCompoundBe(bytes: ByteArray): MutableMap<String, Any> {
+        val b = ByteBuffer.wrap(bytes).order(ByteOrder.BIG_ENDIAN)
+        return Reader(b, littleEndian = false).readRootCompound().second
+    }
 }

@@ -127,6 +127,75 @@ class WorldRepository(
         }
     }
 
+    // ---------- 建筑安装 / 世界编辑（对标 Buildings for Minecraft） ----------
+
+    private val structureWriter by lazy { com.btr.next.core.blueprint.StructureWriter(db) }
+    private var lastUndoRecord: com.btr.next.core.blueprint.StructureWriter.UndoRecord? = null
+
+    private val _buildMessage = MutableStateFlow<String?>(null)
+    val buildMessage: StateFlow<String?> = _buildMessage
+
+    /**
+     * 安装建筑蓝图：IO 线程完成全部解码/编码/写库，完成后清空瓦片缓存让地图立即反映新地形。
+     * 回调携带 (已写入方块数, 受影响子区块数)。
+     */
+    fun installBlueprint(
+        bp: com.btr.next.core.blueprint.Blueprint,
+        dimension: Int, x: Int, y: Int, z: Int,
+        replaceSolid: Boolean = true,
+        onDone: (Result<Pair<Int, Int>>) -> Unit = {},
+    ) {
+        scope.launch(Dispatchers.IO) {
+            val result = runCatching {
+                val undo = mutex.withLock {
+                    structureWriter.install(bp, dimension, x, y, z, replaceSolid)
+                }
+                lastUndoRecord = undo
+                subChunkCache.clear() // 受影响子区块可能遍布地图，整表失效最稳妥
+                _tiles.value = emptyMap()
+                undo.size
+            }
+            result
+                .onSuccess { _buildMessage.value = "安装完成：${bp.solidCount} 方块 / $it 个子区块" }
+                .onFailure { _buildMessage.value = "安装失败: ${it.message}" }
+            onDone(result.map { bp.solidCount to it })
+        }
+    }
+
+    /** 撤销最近一次建筑安装 / 世界编辑（子区块字节级还原） */
+    fun undoLastBuild(onDone: (Result<Int>) -> Unit = {}) {
+        scope.launch(Dispatchers.IO) {
+            val r = runCatching {
+                val rec = lastUndoRecord ?: error("没有可撤销的操作")
+                mutex.withLock { structureWriter.undo(rec) }
+                subChunkCache.clear()
+                _tiles.value = emptyMap()
+                rec.size
+            }
+            r.onSuccess { _buildMessage.value = "已撤销（还原 $it 个子区块）" }
+                .onFailure { _buildMessage.value = "撤销失败: ${it.message}" }
+            onDone(r)
+        }
+    }
+
+    /** 删除区块让游戏重新生成（竞品「区块重生」） */
+    fun deleteChunk(dimension: Int, cx: Int, cz: Int) {
+        scope.launch(Dispatchers.IO) {
+            runCatching { mutex.withLock { structureWriter.deleteChunk(dimension, cx, cz) } }
+                .onSuccess { lastUndoRecord = it; subChunkCache.clear(); _tiles.value = emptyMap() }
+                .onFailure { _buildMessage.value = "删除区块失败: ${it.message}" }
+        }
+    }
+
+    /** 单方块/长方体填充（世界编辑器基础操作） */
+    fun fillCuboid(dimension: Int, x1: Int, y1: Int, z1: Int, x2: Int, y2: Int, z2: Int, name: String) {
+        scope.launch(Dispatchers.IO) {
+            runCatching { mutex.withLock { structureWriter.fillCuboid(dimension, x1, y1, z1, x2, y2, z2, name) } }
+                .onSuccess { lastUndoRecord = it; subChunkCache.clear(); _tiles.value = emptyMap() }
+                .onFailure { _buildMessage.value = "填充失败: ${it.message}" }
+        }
+    }
+
     // ---------- 玩家 / 实体等 NBT 键遍历 ----------
     suspend fun playerKeys(): List<String> = withContext(Dispatchers.IO) {
         db.keysWithPrefix("player_".toByteArray()).map { String(it) }
