@@ -5,6 +5,8 @@ package com.btr.next.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -55,7 +57,7 @@ fun BuildingLibraryScreen(
                     Text(if (importing) "导入中…" else "导入蓝图")
                 }
                 Spacer(Modifier.width(12.dp))
-                Text("支持 .mcstructure / .schem / .bpb", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("支持 .mcstructure / .schem / .litematic / .nbt / .bpb", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.weight(1f))
                 if (selected != null) {
                     TextButton(onClick = { repo.undoLastBuild() }) { Text("撤销上次") }
@@ -87,15 +89,23 @@ fun BuildingLibraryScreen(
             }
 
             selected?.let { bp ->
+                // 子区域选择：-1 = 整图；≥0 = 某个投影 Region（Litematica）
+                var subIdx by remember(bp) { mutableStateOf(-1) }
+                val effective = if (subIdx >= 0 && subIdx < bp.subRegions.size) {
+                    val s = bp.subRegions[subIdx]
+                    bp.crop(s.x, s.y, s.z, s.x + s.sizeX - 1, s.y + s.sizeY - 1, s.z + s.sizeZ - 1, s.name)
+                } else bp
                 BlueprintDetail(
-                    bp, ox, oy, oz, replaceSolid,
+                    effective, bp.subRegions.map { it.name },
+                    subIdx, { subIdx = it },
+                    ox, oy, oz, replaceSolid,
                     onOx = { ox = it }, onOy = { oy = it }, onOz = { oz = it },
                     onReplace = { replaceSolid = it },
                 ) {
                     val x = ox.toIntOrNull() ?: 0
                     val y = (oy.toIntOrNull() ?: 64).coerceIn(-60, 320)
                     val z = oz.toIntOrNull() ?: 0
-                    repo.installBlueprint(bp, dimension, x, y, z, replaceSolid)
+                    repo.installBlueprint(effective, dimension, x, y, z, replaceSolid)
                 }
             }
         }
@@ -128,6 +138,9 @@ private fun BlueprintCard(bp: Blueprint, selected: Boolean, onClick: () -> Unit)
 @Composable
 private fun BlueprintDetail(
     bp: Blueprint,
+    regionNames: List<String> = emptyList(),
+    regionIdx: Int = -1,
+    onRegionChange: (Int) -> Unit = {},
     ox: String, oy: String, oz: String,
     replaceSolid: Boolean,
     onOx: (String) -> Unit, onOy: (String) -> Unit, onOz: (String) -> Unit,
@@ -136,6 +149,27 @@ private fun BlueprintDetail(
 ) {
     Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
         IsoPreview(bp, modifier = Modifier.fillMaxWidth().height(180.dp))
+        if (regionNames.isNotEmpty()) {
+            // 投影子区域切换（Litematica Region）
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.padding(top = 6.dp).horizontalScroll(rememberScrollState()),
+            ) {
+                FilterChip(
+                    selected = regionIdx == -1,
+                    onClick = { onRegionChange(-1) },
+                    label = { Text("整图") },
+                )
+                regionNames.forEachIndexed { i, name ->
+                    FilterChip(
+                        selected = regionIdx == i,
+                        onClick = { onRegionChange(i) },
+                        label = { Text(name, maxLines = 1) },
+                    )
+                }
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("X" to ox, "Y" to oy, "Z" to oz).forEach { (axis, value) ->
                 Text(axis, fontWeight = FontWeight.Bold, fontSize = 13.sp)

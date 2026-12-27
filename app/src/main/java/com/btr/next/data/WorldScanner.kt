@@ -65,6 +65,77 @@ class WorldScanner(private val cacheRoot: File) {
         ShizukuAccess.writeBack(folderName, cacheRoot.absolutePath)
     }
 
+    // ---------- .mcworld 导入（手机版能导出整个世界，无需 Shizuku） ----------
+
+    /** 导入目录：cacheRoot/mcworlds/，导入的世界从这里扫描与打开 */
+    private val mcWorldDir get() = File(cacheRoot, "mcworlds").apply { mkdirs() }
+
+    /**
+     * 导入 .mcworld（zip 格式，内含 level.dat + db/）。
+     * @return 导入后的世界目录名；格式不符返回 null
+     */
+    suspend fun importMcWorld(fileName: String, bytes: ByteArray): String? = withContext(Dispatchers.IO) {
+        val base = fileName.substringBeforeLast('.').replace(Regex("[^A-Za-z0-9_\\-.\\u4e00-\\u9fa5]"), "_")
+        val target = File(mcWorldDir, "${base}_${System.currentTimeMillis() % 100000}")
+        runCatching {
+            java.util.zip.ZipInputStream(bytes.inputStream()).use { zis ->
+                var entry = zis.nextEntry
+                var hasLevelDat = false
+                while (entry != null) {
+                    // 防 zip 路径穿越：跳过含 .. 的条目
+                    if (entry.name.contains("..")) { entry = zis.nextEntry; continue }
+                    val out = File(target, entry.name)
+                    if (!out.canonicalPath.startsWith(target.canonicalPath)) { entry = zis.nextEntry; continue }
+                    if (entry.isDirectory) out.mkdirs()
+                    else {
+                        out.parentFile?.mkdirs()
+                        out.outputStream().use { zis.copyTo(it) }
+                        if (out.name == "level.dat") hasLevelDat = true
+                    }
+                    entry = zis.nextEntry
+                }
+                if (!hasLevelDat || !File(target, "db").isDirectory) throw IllegalArgumentException("不是有效的 .mcworld（缺 level.dat 或 db/）")
+            }
+        }.onFailure { target.deleteRecursively() }.getOrElse { return@withContext null }
+        target.name
+    }
+
+    /** 列出已导入的 .mcworld 世界 */
+    suspend fun scanImported(): List<ScannedWorld> = withContext(Dispatchers.IO) {
+        mcWorldDir.listFiles()?.mapNotNull { f ->
+            if (!File(f, "level.dat").exists()) return@mapNotNull null
+            ScannedWorld(
+                folderName = f.name,
+                displayName = readLocalDisplayName(File(f, "level.dat")) ?: f.name.take(12),
+                sizeMb = f.walkTopDown().filter { it.isFile }.sumOf { it.length() } / 1_000_000,
+                lastModified = f.lastModified(),
+            )
+        }.orEmpty()
+    }
+
+    /** 打开已导入世界：返回本地 db 目录路径（不经过 Shizuku） */
+    fun openImported(folderName: String): String? =
+        File(mcWorldDir, folderName).takeIf { it.isDirectory }?.let { File(it, "db").absolutePath }
+
+    /** 本地 level.dat 的 LevelName（复用字节扫描，无 Shizuku 依赖） */
+    private fun readLocalDisplayName(f: File): String? = runCatching {
+        val bytes = f.readBytes()
+        val key = "LevelName".toByteArray(Charsets.UTF_8)
+        var i = indexOfBytes(bytes, key)
+        while (i >= 0) {
+            val p = i + key.size + 1
+            if (p + 2 <= bytes.size) {
+                val len = ((bytes[p].toInt() and 0xFF) shl 8) or (bytes[p + 1].toInt() and 0xFF)
+                if (len in 1..64) {
+                    val name = String(bytes, p + 2, len, Charsets.UTF_8)
+                    if (name.isNotBlank() && name.none { it.code < 32 }) return name
+                }
+            }
+            i = indexOfBytes(bytes, key, i + 1)
+        }
+        null
+    }.getOrNull()
+
     /**
      * level.dat 名称解析：简版 NBT —— 找 "LevelName" 字符串标签。
      * level.dat 是大端 NBT，此处只做一次线性扫描，避免引入完整解析器依赖。

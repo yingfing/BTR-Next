@@ -245,20 +245,19 @@ class StructureWriter(private val db: LevelDbStore) {
         else -> 0
     }
 
-    /** 子区块聚合键（维度 + cx + cz + subIndex 打包） */
+    /** 子区块聚合键（维度 8bit + cx 20bit + cz 20bit + 子区块 16bit，字段互不重叠） */
     private fun gKey(dim: Int, cx: Int, cz: Int, sub: Int): Long =
         (dim.toLong() and 0xFF) shl 56 or
-            ((cx.toLong() and 0x7FFFFFFF) shl 37) or
-            ((cz.toLong() and 0x7FFFFFFF) shl 9) or
-            (sub.toLong() and 0x1F)
+            ((cx.toLong() and 0xFFFFF) shl 36) or
+            ((cz.toLong() and 0xFFFFF) shl 16) or
+            (sub.toLong() and 0xFFFF)
 
-    private fun unGKey(k: Long): Triple<Int, Int, Int> {
-        val dim = ((k shr 56) and 0xFF).toInt()
-        val cx = ((k shr 37) and 0x7FFFFFFF).toInt()
-        val cz = ((k shr 9) and 0x7FFFFFFF).toInt()
-        val sub = (k and 0x1F).toInt()
-        return Triple(cx, cz, sub)
-    }
+    private fun unGKey(k: Long): Triple<Int, Int, Int> =
+        Triple(
+            (((k shr 36) and 0xFFFFF)).toInt(),
+            (((k shr 16) and 0xFFFFF)).toInt(),
+            ((k and 0xFFFF)).toInt(),
+        )
 
     /** 从地形键反解子区块序号（键尾字节） */
     private fun subIndexOfKey(key: ByteArray, dimension: Int): Int =

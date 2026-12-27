@@ -196,6 +196,27 @@ class WorldRepository(
         }
     }
 
+    /** 截取当前世界的一个长方体区域为蓝图（闭区间坐标；IO 线程执行） */
+    fun captureRegion(
+        dimension: Int,
+        x1: Int, y1: Int, z1: Int, x2: Int, y2: Int, z2: Int,
+        name: String,
+        onDone: (Result<com.btr.next.core.blueprint.Blueprint>) -> Unit,
+    ) {
+        scope.launch(Dispatchers.IO) {
+            val r = runCatching {
+                mutex.withLock {
+                    com.btr.next.core.blueprint.BlueprintCapture.capture(
+                        db, dimension, x1, y1, z1, x2, y2, z2, name,
+                    )
+                }
+            }
+            r.onSuccess { _buildMessage.value = "截取完成：${it.solidCount} 方块" }
+                .onFailure { _buildMessage.value = "截取失败: ${it.message}" }
+            onDone(r)
+        }
+    }
+
     // ---------- 玩家 / 实体等 NBT 键遍历 ----------
     suspend fun playerKeys(): List<String> = withContext(Dispatchers.IO) {
         db.keysWithPrefix("player_".toByteArray()).map { String(it) }

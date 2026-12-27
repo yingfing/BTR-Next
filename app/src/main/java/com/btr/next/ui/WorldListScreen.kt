@@ -32,17 +32,36 @@ fun WorldListScreen(
     loading: Boolean = false,
     errorMsg: String? = null,
     onWorldClick: (WorldEntry) -> Unit,
+    onImportMcWorld: () -> Unit = {},
 ) {
-    Scaffold(topBar = { TopAppBar(title = { Text("BTR Next · 我的世界存档") }) }) { pad ->
+    Scaffold(topBar = {
+        TopAppBar(
+            title = { Text("BTR Next · 我的世界存档") },
+            actions = {
+                TextButton(onClick = onImportMcWorld) { Text("导入 .mcworld") }
+            },
+        )
+    }) { pad ->
         when {
             loading -> Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
             errorMsg != null -> Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(errorMsg, fontSize = 14.sp, modifier = Modifier.padding(24.dp))
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(24.dp)) {
+                    Text(errorMsg, fontSize = 14.sp)
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "提示：手机版没有结构方块导出，可用「导入 .mcworld」打开别人分享的世界取建筑",
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
             worlds.isEmpty() -> Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("未找到存档\n请先在 MCPE 中至少游玩并保存一个世界", fontSize = 16.sp)
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("未找到存档\n请先在 MCPE 中至少游玩并保存一个世界", fontSize = 16.sp)
+                    Spacer(Modifier.height(12.dp))
+                    Button(onClick = onImportMcWorld) { Text("导入 .mcworld 世界文件") }
+                }
             }
             else -> LazyVerticalGrid(
                 columns = GridCells.Adaptive(160.dp),

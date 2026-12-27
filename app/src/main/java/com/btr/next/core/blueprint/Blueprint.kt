@@ -22,6 +22,8 @@ data class Blueprint(
     val palette: List<String>,
     /** 长度 sizeX*sizeY*sizeZ，值为 palette 下标 */
     val blocks: IntArray,
+    /** 子区域（Litematica 投影的 Region 概念），坐标为相对本蓝图的偏移与尺寸 */
+    val subRegions: List<SubRegion> = emptyList(),
 ) {
     val blockCount: Int get() = sizeX * sizeY * sizeZ
 
@@ -33,9 +35,29 @@ data class Blueprint(
     /** 实际方块数（非 air），用于 UI 展示与进度估算 */
     val solidCount: Int get() = blocks.count { it != 0 }
 
+    /** 裁剪出一个轴对齐子盒（闭区间，越界自动截断），返回独立蓝图 */
+    fun crop(x1: Int, y1: Int, z1: Int, x2: Int, y2: Int, z2: Int, name: String = this.name): Blueprint {
+        val ax1 = x1.coerceIn(0, sizeX - 1); val ax2 = x2.coerceIn(0, sizeX - 1)
+        val ay1 = y1.coerceIn(0, sizeY - 1); val ay2 = y2.coerceIn(0, sizeY - 1)
+        val az1 = z1.coerceIn(0, sizeZ - 1); val az2 = z2.coerceIn(0, sizeZ - 1)
+        val w = ax2 - ax1 + 1; val h = ay2 - ay1 + 1; val l = az2 - az1 + 1
+        val out = IntArray(w * h * l)
+        for (x in 0 until w) for (y in 0 until h) for (z in 0 until l) {
+            out[(x * h + y) * l + z] = blocks[((ax1 + x) * sizeY + (ay1 + y)) * sizeZ + (az1 + z)]
+        }
+        return Blueprint(name, w, h, l, palette, out)
+    }
+
     override fun equals(other: Any?) = this === other
     override fun hashCode() = System.identityHashCode(this)
 }
+
+/** 投影文件的子区域（Region）：相对蓝图的包围盒 + 原名 */
+data class SubRegion(
+    val name: String,
+    val x: Int, val y: Int, val z: Int,
+    val sizeX: Int, val sizeY: Int, val sizeZ: Int,
+)
 
 /** 统计信息（UI 用） */
 fun Blueprint.stats(): Triple<Int, Int, Int> = Triple(sizeX, sizeY, sizeZ)
