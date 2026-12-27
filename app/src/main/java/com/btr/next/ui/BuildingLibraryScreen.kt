@@ -59,6 +59,14 @@ fun BuildingLibraryScreen(
                 Spacer(Modifier.width(12.dp))
                 Text("支持 .mcstructure / .schem / .litematic / .nbt / .bpb", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.weight(1f))
+                var showManage by remember { mutableStateOf(false) }
+                TextButton(onClick = { showManage = true }) { Text("映射管理") }
+                if (showManage) {
+                    ManageMappingsDialog(
+                        ctx = androidx.compose.ui.platform.LocalContext.current,
+                        onDismiss = { showManage = false },
+                    )
+                }
                 if (selected != null) {
                     TextButton(onClick = { repo.undoLastBuild() }) { Text("撤销上次") }
                 }
@@ -96,14 +104,18 @@ fun BuildingLibraryScreen(
                     bp.crop(s.x, s.y, s.z, s.x + s.sizeX - 1, s.y + s.sizeY - 1, s.z + s.sizeZ - 1, s.name)
                 } else bp
 
-                // 未知方块裁决：导入时自动应用玩家上次的决定；没裁决过的弹手动处理
+                // 未知方块裁决：不静默应用任何旧决定——预填草稿 + 每次由玩家确认
                 val ctx = androidx.compose.ui.platform.LocalContext.current
                 val unknown = bp.palette.filter { it != "minecraft:air" && !com.btr.next.core.BedrockBlocks.isKnown(it) }
                 if (unknown.isNotEmpty()) {
                     var showResolve by remember(bp) { mutableStateOf(false) }
+                    val savedCount = remember(bp) {
+                        BlueprintStore.loadNameMap(ctx).count { it.key in unknown }
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                         Text(
-                            "⚠ 检测到 ${unknown.size} 个未识别方块（安装后可能变成 update!）",
+                            "⚠ 检测到 ${unknown.size} 个未识别方块（安装后可能变成 update!）" +
+                                if (savedCount > 0) " · 已存 ${savedCount} 条旧决定待确认" else "",
                             fontSize = 13.sp, color = MaterialTheme.colorScheme.error,
                             modifier = Modifier.weight(1f),
                         )
@@ -115,8 +127,12 @@ fun BuildingLibraryScreen(
                             unknown = unknown,
                             onDismiss = { showResolve = false },
                             onApply = { mapping ->
-                                val merged = BlueprintStore.loadNameMap(ctx).toMutableMap().apply { putAll(mapping) }
-                                BlueprintStore.saveNameMap(ctx, merged)
+                                // 本次决定覆盖旧草稿：先清掉这批方块的全部旧条目（含玩家清空的行），
+                                // 再写入实际填写的行——「清空」也是玩家的决定，不能留着旧值
+                                val store = BlueprintStore.loadNameMap(ctx).toMutableMap()
+                                unknown.forEach { store.remove(it) }
+                                store.putAll(mapping)
+                                BlueprintStore.saveNameMap(ctx, store)
                                 val remapped = bp.remapPalette(mapping)
                                 selected = remapped
                                 onRefresh()
@@ -240,11 +256,18 @@ private fun ResolveUnknownBlocksDialog(
     onDismiss: () -> Unit,
     onApply: (Map<String, String>) -> Unit,
 ) {
-    val edits = remember { mutableStateMapOf<String, String>().apply { unknown.forEach { put(it, "") } } }
     val suggestions = remember(unknown) {
         unknown.associateWith { com.btr.next.core.BedrockBlocks.suggest(it) }
     }
     fun countOf(name: String) = bp.blocks.count { bp.palette.getOrNull(it) == name }
+
+    // 旧决定只做【预填草稿】，仍需玩家按「应用」确认——防手滑点错被永久记住
+    val ctx2 = androidx.compose.ui.platform.LocalContext.current
+    val edits = remember { mutableStateMapOf<String, String>().apply {
+        unknown.forEach { put(it, "") }
+        val prefill = runCatching { BlueprintStore.loadNameMap(ctx2) }.getOrDefault(mutableMapOf())
+        unknown.forEach { name -> prefill[name]?.let { if (it.isNotBlank()) put(name, it) } }
+    } }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -291,6 +314,53 @@ private fun ResolveUnknownBlocksDialog(
                 // 只提交实际填写了的行
                 onApply(edits.filterValues { it.isNotBlank() })
             }) { Text("应用") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+    )
+}
+
+/**
+ * 映射管理面板 —— 玩家随时查看/修改/删除所有已保存的方块映射。
+ * 每条都可编辑值或整条删除；改完点「保存」生效。
+ */
+@Composable
+private fun ManageMappingsDialog(
+    ctx: android.content.Context,
+    onDismiss: () -> Unit,
+) {
+    val store = remember { BlueprintStore.loadNameMap(ctx) }
+    val edits = remember { mutableStateMapOf<String, String>().apply { putAll(store) } }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("方块映射管理") },
+        text = {
+            if (edits.isEmpty()) {
+                Text("还没有保存过任何映射。\n\n裁决对话框里「应用」过的方块对应关系会出现在这里，随时可改。")
+            } else {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.height(320.dp)) {
+                    items(edits.keys.toList()) { key ->
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            OutlinedTextField(
+                                value = edits[key] ?: "",
+                                onValueChange = { edits[key] = it },
+                                label = { Text(key.substringAfterLast(':'), fontSize = 10.sp) },
+                                modifier = Modifier.weight(1f).height(60.dp),
+                                textStyle = androidx.compose.ui.text.TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
+                                singleLine = true,
+                            )
+                            TextButton(onClick = { edits.remove(key) }) { Text("删除", fontSize = 12.sp) }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = {
+                val out = edits.filterValues { it.isNotBlank() }
+                BlueprintStore.saveNameMap(ctx, out)
+                onDismiss()
+            }) { Text("保存") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
     )
@@ -400,22 +470,22 @@ object BlueprintStore {
         runCatching { mapFile(context).writeText(org.json.JSONObject(map as Map<*, *>).toString()) }
     }
 
-    /** 读目录下全部蓝图（损坏文件跳过；自动应用玩家裁决过的方块映射） */
-    fun loadAll(context: android.content.Context): List<Blueprint> {
-        val saved = loadNameMap(context)
-        return dir(context).listFiles()
+    /**
+     * 读目录下全部蓝图（损坏文件跳过）。
+     * 注意：玩家的方块映射【不】在这里自动应用——万一当初点错了，静默应用就是错上加错。
+     * 映射只在裁决对话框里作为预填草稿出现，由玩家确认后才生效。
+     */
+    fun loadAll(context: android.content.Context): List<Blueprint> =
+        dir(context).listFiles()
             ?.filter { it.isFile && it.extension.lowercase() in
                     setOf("bpb", "mcstructure", "schem", "schematic", "litematic", "nbt") }
             ?.mapNotNull { f ->
                 runCatching {
-                    val bp = com.btr.next.core.blueprint.BlueprintImport.fromFile(f.name, f.readBytes())
-                    // 玩家在裁决对话框里给过的映射直接生效，不再重复打扰
-                    bp.remapPalette(saved.filterKeys { it in bp.palette })
+                    com.btr.next.core.blueprint.BlueprintImport.fromFile(f.name, f.readBytes())
                 }.onFailure { it.printStackTrace() }.getOrNull()
             }
             .orEmpty()
             .sortedByDescending { it.solidCount }
-    }
 
     fun save(context: android.content.Context, name: String, bytes: ByteArray): Boolean = runCatching {
         val safe = name.replace(Regex("[^A-Za-z0-9_\\-.\\u4e00-\\u9fa5]"), "_")
